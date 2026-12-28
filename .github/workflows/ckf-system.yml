@@ -1,6 +1,8 @@
 name: CKF registry and Pages
 
 on:
+  push:
+    branches: [main]
   issues:
     types: [opened]
   schedule:
