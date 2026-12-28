@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="算取かるた（Calculation-Karuta）の競技規則。">
+  <meta name="theme-color" content="#14243a">
+  <title>競技規則 | 算取かるた</title>
+  <style>
+    :root{color-scheme:light;--navy:#14243a;--ink:#202a36;--muted:#687587;--gold:#b69a61;--paper:#f6f5f1;--line:#e2e0d8;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85}
+    a{color:inherit}
+    header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+    .bar{max-width:1040px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{font-weight:700;letter-spacing:.06em;text-decoration:none}
+    nav a{font-size:.9rem;color:#e4e8ee;text-decoration:none;margin-left:22px}
+    main{max-width:900px;margin:0 auto;padding:64px 24px 90px}
+    .eyebrow{color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.25;letter-spacing:.04em;margin:12px 0}
+    .lead{font-size:1.08rem;color:var(--muted);margin:0 0 42px}
+    section{padding:30px 0;border-top:1px solid var(--line)}
+    h2{font-size:1.35rem;color:var(--navy);margin:0 0 16px}
+    h3{font-size:1.05rem;margin:22px 0 8px}
+    p{margin:8px 0 14px}
+    ul,ol{padding-left:1.5em;margin:8px 0}
+    li{padding-left:3px;margin:5px 0}
+    .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 36px}
+    .fact{background:var(--white);border:1px solid var(--line);padding:18px 20px}
+    .fact strong{display:block;color:var(--navy);font-size:1.35rem}
+    .fact span{color:var(--muted);font-size:.88rem}
+    .note{background:#fff;border-left:3px solid var(--gold);padding:15px 18px;margin:18px 0}
+    footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:.85rem}
+    @media(max-width:600px){.bar{align-items:flex-start;flex-direction:column}.bar nav a{margin:0 18px 0 0}.facts{grid-template-columns:1fr}main{padding:42px 20px 64px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/">算取かるた</a>
+      <nav aria-label="メインナビゲーション"><a href="/">トップページ</a><a href="/rule/" aria-current="page">競技規則</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="eyebrow">Official Rules</div>
+    <h1>競技規則</h1>
+    <p class="lead">算取かるた（Calculation-Karuta）の基本的な競技方式および用具・試合構成を定める。</p>
+
+    <div class="facts">
+      <div class="fact"><strong>2人</strong><span>一度に競技する競技者数</span></div>
+      <div class="fact"><strong>5戦</strong><span>1試合を構成する戦の数</span></div>
+      <div class="fact"><strong>9回</strong><span>1戦で行う読み取りの回数</span></div>
+      <div class="fact"><strong>81枚</strong><span>競技札の総数</span></div>
+    </div>
+
+    <section>
+      <h2>第1章　競技の概要</h2>
+      <p>算取かるたは、読み札に示された二つの数を乗算し、その積に一致する競技札を、二人の競技者が取り合う競技である。</p>
+      <p>競技者は読み上げられた数から積を求め、競技台に配置された競技札の中から該当する札を取得する。取得した競技札の枚数を得点として競う。</p>
+    </section>
+
+    <section>
+      <h2>第2章　競技用具</h2>
+      <h3>第1条　競技札</h3>
+      <ol>
+        <li>競技札は、1から81までの整数をそれぞれ一つずつ記した81枚とする。</li>
+        <li>競技札の寸法は、縦73 mm、横52 mmとする。</li>
+        <li>札の表面は白色とし、中央に主たる数字を漢数字で縦書きにする。その上端と下端に、対応するアラビア数字を小さく縦向きに配置する。上端のアラビア数字は180度回転させ、下端のアラビア数字は正立させる。</li>
+      </ol>
+      <h3>第2条　読み札</h3>
+      <ol>
+        <li>読み札は、1から9までの整数をそれぞれ一つずつ記した9枚一組のものを二組用いる。</li>
+        <li>読み札の寸法は、縦73 mm、横52 mmとする。</li>
+        <li>表面の基本的な意匠は競技札と共通とする。</li>
+      </ol>
+      <h3>第3条　競技台</h3>
+      <ol>
+        <li>競技台の寸法は、幅610 mm、奥行850 mmとする。</li>
+        <li>競技札は9行9列、合計81枚に配置する。</li>
+        <li>各競技札の向きは、その札に最も近い競技者から見て、漢数字が正立する方向とする。</li>
+        <li>競技札同士の間隔は、縦横ともに15 mm以上とする。</li>
+        <li>競技札の配置範囲は、最低幅588 mm、最低奥行777 mmとする。</li>
+        <li>二人の競技者は競技台を挟んで向かい合い、双方が競技札を取得できる配置とする。</li>
+        <li>九九（1から9までの整数同士の積）に含まれない数の競技札を、横方向または縦方向に3枚以上連続して配置してはならない。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>第3章　開始儀礼および読み上げ</h2>
+      <h3>第6条　各戦開始前の礼および序歌</h3>
+      <ol>
+        <li>各戦の配置時間および暗記時間が終了した後、両競技者は読み手および相手の競技者に対して礼をする。</li>
+        <li>礼の後、読み手は次の序歌を読み上げる。</li>
+      </ol>
+      <div class="note" style="font-size:1.08rem;line-height:2.1">
+        なにわづにー<br>
+        さくやこのはなー<br>
+        ふゆごもーりー<br>
+        いまわはるべとー<br>
+        さくやこのはなー<br>
+        いまわはるべとー<br>
+        さくやこのはなー
+      </div>
+      <h3>序歌の原文（参考）</h3>
+      <p>難波津に 咲くやこの花 冬ごもり 今は春べと 咲くやこの花 今は春べと 咲くやこの花</p>
+      <ol start="3">
+        <li>序歌の読み上げでは、伸ばし棒「ー」の付かない1音を0.5秒前後、伸ばし棒「ー」の付いた音を1秒前後かけて読む。</li>
+        <li>序歌および競技中の読み上げは、現代日本語の標準発音による。</li>
+        <li>序歌の読み上げを終えた後、1拍置いてから、最初の数の読み上げを開始する。</li>
+      </ol>
+      <h3>第7条　数の読み方</h3>
+      <p>読み手は、読み札に記された数を次のとおり読み上げる。</p>
+      <table style="width:100%;border-collapse:collapse;background:#fff">
+        <thead><tr><th style="text-align:left;padding:9px 12px;border-bottom:1px solid #e2e0d8">数字</th><th style="text-align:left;padding:9px 12px;border-bottom:1px solid #e2e0d8">読み方</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">1</td><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">いーち</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">2</td><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">にー</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">3</td><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">さーん</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">4</td><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">よーん</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">5</td><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">ごー</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">6</td><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">ろーく</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">7</td><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">しーち</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">8</td><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">はーち</td></tr>
+          <tr><td style="padding:8px 12px">9</td><td style="padding:8px 12px">きゅー</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>第4章　競技の進行</h2>
+      <h3>第8条　読み札の使用</h3>
+      <ol>
+        <li>一回の読み取りでは、二組の読み札から一枚ずつ使用する。</li>
+        <li>最初に引いた読み札の数を二回、次に引いた読み札の数を一回読み上げる。</li>
+        <li>読み上げられた順序にかかわらず、二つの数を乗算して得られる積を取得対象とする。</li>
+        <li>例として、最初の札が「1」、次の札が「2」である場合、「1・1・2」と読み上げ、1×2の答えである「2」の競技札が取得対象となる。</li>
+        <li>一度使用した読み札は、その戦の間は再使用しない。</li>
+      </ol>
+      <h3>第9条　競技札の取得</h3>
+      <ol>
+        <li>競技者は、読み上げられた二つの数の積に一致する競技札を取得する。</li>
+        <li>正しい競技札を取得した競技者に1点を与える。</li>
+        <li>取得された競技札は、得点の記録後、元の配置位置に戻す。</li>
+        <li>競技札は取得によって消費されず、同じ戦の中で再び取得対象となり得る。</li>
+      </ol>
+      <div class="note">読み札は一戦につき各組9枚を使い切る。一方、競技札81枚は各回の取得後も配置に戻され、常に競技台上に存在する。</div>
+    </section>
+
+    <section>
+      <h2>第5章　戦および試合</h2>
+      <h3>第10条　一戦の構成</h3>
+      <ol>
+        <li>一戦は、9回の読み取りによって構成する。</li>
+        <li>一戦の終了時には、二組の読み札をそれぞれ9枚すべて使用している。</li>
+        <li>第一戦の開始前および各戦の終了後に、競技札81枚をすべて並べ直す。各戦の配置は、その直前の戦と異なるものにする。</li>
+        <li>競技札の配置は、両競技者の話し合いによって決定する。配置に要する時間は1分以上25分以内とする。</li>
+        <li>配置が決定した後、両競技者には配置を暗記するための時間を15分間設ける。</li>
+        <li>暗記時間の終了後、各戦開始前の礼および序歌を行い、競技を開始する。</li>
+        <li>次の戦を始める際には、二組の読み札をそれぞれ9枚そろえた状態に戻す。</li>
+      </ol>
+      <h3>第11条　一試合の構成</h3>
+      <ol>
+        <li>一試合は、合計5戦で構成する。</li>
+        <li>各戦で得た得点を合計し、5戦終了時の総得点によって勝敗を決定する。</li>
+        <li>一試合における通常の最大得点は45点とする。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>第6章　競技者および競技形式</h2>
+      <h3>第12条　競技者数</h3>
+      <ol>
+        <li>一試合で競技する競技者は、個人戦・団体戦の別を問わず、二人とする。</li>
+        <li>団体戦では、各チームから一人ずつが出場して一試合を行う。</li>
+        <li>団体戦に参加する各チームの登録競技者数は同数とし、各競技者は一回ずつ出場する。</li>
+      </ol>
+      <h3>第13条　団体戦の勝敗</h3>
+      <ol>
+        <li>団体戦は、両チームの登録競技者が一人ずつ対戦する試合を、登録競技者数と同じ回数行う。</li>
+        <li>各試合で各競技者が得た45点満点の得点をチームごとに合計し、総得点の高いチームを勝者とする。</li>
+        <li>チームの総得点が同点の場合は、両チームの代表者一人ずつによる延長試合を行う。延長試合で同点となった場合は、勝敗が決するまで同じ方式で延長試合を続ける。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>第7章　読み手および審判</h2>
+      <h3>第14条　読み手と審判の配置</h3>
+      <ol>
+        <li>一試合には、読み手一人および審判一人を置く。</li>
+        <li>読み手は読み札の管理および読み上げを担当する。</li>
+        <li>審判は競技者の動作、札の取得順、反則および得点を判定・記録する。</li>
+        <li>読み手と審判は競技者を兼ねてはならない。</li>
+        <li>審判の判定を最終判定とする。</li>
+      </ol>
+      <h3>第15条　読み札の準備および読み上げ</h3>
+      <ol>
+        <li>各戦の開始前に、読み手は二組の読み札をそれぞれ裏向きにして十分に混ぜる。</li>
+        <li>一回の読み取りごとに、読み手は第一組から一枚、続いて第二組から一枚を引く。</li>
+        <li>読み手は第一組の数を二回読み上げ、その後、第二組の数を一回読み上げる。</li>
+        <li>読み上げは、競技者が聞き取れる明瞭な声で、一定の速さで行う。</li>
+        <li>読み手は読み札を引いた後、競技者に数字を見せずに読み上げる。読み上げを終えた読み札は、その戦の終了まで使用済みとして扱う。</li>
+        <li>読み札は第一組・第二組の順序を入れ替えてはならない。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>第8章　競技動作および反則</h2>
+      <h3>第16条　競技者の位置および札の取得</h3>
+      <ol>
+        <li>競技者は競技台の長辺側に一人ずつ位置し、競技中は定められた位置から移動してはならない。</li>
+        <li>競技者は左右いずれかの手を用いて競技札を取得する。一度に使用できる手は一方のみとする。</li>
+        <li>競技札を取得したものと認められるのは、対象の競技札に触れた時点とする。</li>
+        <li>競技台の端に配置された競技札は、取得動作によって競技台から落下した場合も、当該札に最初に触れた競技者が取得したものとする。</li>
+        <li>競技者は対象札以外の競技札に触れたり、動かしたりしてはならない。</li>
+        <li>競技札を取得した競技者は、審判の確認を受けるまで札を保持する。</li>
+      </ol>
+      <h3>第17条　取得の判定および同時取得</h3>
+      <ol>
+        <li>正しい競技札に先に触れた競技者を、その回の得点者とする。</li>
+        <li>両競技者が同じ競技札に同時に触れ、審判が先後を判定できない場合、その回は無効とし、同じ二つの数を用いて読み取りをやり直す。</li>
+        <li>無効となった回の読み札は再使用せず、読み手は同じ数を読み上げる。やり直しは一回の読み取りとして数えない。</li>
+        <li>得点が確定した後、競技札は審判の指示に従って元の位置に戻す。</li>
+      </ol>
+      <h3>第18条　反則</h3>
+      <ol>
+        <li>読み上げが完了する前に競技札へ触れた場合、先取りの反則とする。</li>
+        <li>対象と異なる競技札を持ち上げた場合、誤取得の反則とする。</li>
+        <li>対象札以外の札を動かした場合、または相手の取得を妨げた場合、妨害の反則とする。</li>
+        <li>先取りまたは誤取得をした競技者は、その回の得点を失い、相手競技者に1点を与える。</li>
+        <li>妨害をした競技者は、その回の得点を失い、相手競技者に1点を与える。審判は必要に応じて警告を行い、同一試合中に妨害を繰り返した競技者を失格とすることができる。</li>
+        <li>反則があった場合も、その回で使用した読み札は使用済みとする。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>第9章　読み間違い・中断および勝敗</h2>
+      <h3>第19条　読み間違い</h3>
+      <ol>
+        <li>読み手が読み札と異なる数を読み上げた場合、審判は直ちに読み上げを止め、その回を無効とする。</li>
+        <li>無効となった場合、読み手は正しい二つの数を最初から読み上げ直す。</li>
+        <li>読み間違いによって競技者が競技札を取得しても、その取得は得点として認めない。</li>
+      </ol>
+      <h3>第20条　競技の中断</h3>
+      <ol>
+        <li>用具の不具合、会場の異常その他競技の継続が困難な事情が生じた場合、審判は競技を中断する。</li>
+        <li>中断した回に得点が確定していない場合は、その回の最初から再開する。得点が確定している場合は、次の回から再開する。</li>
+        <li>中断前に使用した読み札は、再開後も使用済みとして扱う。</li>
+      </ol>
+      <h3>第21条　同点の場合</h3>
+      <ol>
+        <li>五戦終了時に両競技者の総得点が同点である場合、延長戦を一戦行う。</li>
+        <li>延長戦は通常の一戦と同じく9回の読み取りで構成する。</li>
+        <li>延長戦終了時に同点である場合は、勝敗が決するまで延長戦を繰り返す。</li>
+      </ol>
+      <h3>第22条　競技時間</h3>
+      <ol>
+        <li>一回の読み取りおよび一試合全体に制限時間を設けない。</li>
+        <li>各戦の配置時間は1分以上25分以内とし、その後に15分間の暗記時間を設ける。</li>
+        <li>延長戦にも前項と同じ配置時間および暗記時間を適用する。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>第10章　連盟および段位</h2>
+      <h3>第23条　算取かるた連盟</h3>
+      <ol>
+        <li>算取かるた連盟は、算取かるたの競技規則を制定する独占的権限を有する。</li>
+      </ol>
+      <h3>第24条　段位</h3>
+      <ol>
+        <li>段位は、競技者の算取かるたにおける実力のみを示すものとする。</li>
+        <li>段位の認定および昇段の審査には、公式競技規則に則って実施された試合の成績を反映する。</li>
+        <li>前項の試合は、連盟による事前の認可を必要としない。</li>
+        <li>試合の成績は、試合終了後、連盟に報告しなければならない。</li>
+        <li>連盟が主催する公式大会および連盟が公認する公式大会の成績も、段位の認定および昇段の審査に反映する。</li>
+        <li>段位の審査には、対戦相手の段位に応じたポイント制を用いる。</li>
+        <li>対戦相手との段位差および試合結果に応じて、次の表のポイントを競技者に付与する。段位差は、対戦相手の段位から当該競技者の段位を差し引いて判定する。</li>
+      </ol>
+      <table style="width:100%;border-collapse:collapse;background:#fff;margin:16px 0">
+        <thead><tr><th style="text-align:left;padding:9px 12px;border-bottom:1px solid #e2e0d8">対戦相手との段位差</th><th style="text-align:center;padding:9px 12px;border-bottom:1px solid #e2e0d8">勝利</th><th style="text-align:center;padding:9px 12px;border-bottom:1px solid #e2e0d8">引き分け</th><th style="text-align:center;padding:9px 12px;border-bottom:1px solid #e2e0d8">敗北</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">2段以上低い</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">1</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">0</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">0</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">1段低い</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">2</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">0</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">0</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">同段位</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">3</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">1</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">0</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">1段高い</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">4</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">2</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">0</td></tr>
+          <tr><td style="padding:8px 12px">2段以上高い</td><td style="text-align:center;padding:8px 12px">5</td><td style="text-align:center;padding:8px 12px">3</td><td style="text-align:center;padding:8px 12px">0</td></tr>
+        </tbody>
+      </table>
+      <ol start="8">
+        <li>段位の認定および昇段は、次の累積ポイントに到達した場合に行う。</li>
+      </ol>
+      <table style="width:100%;border-collapse:collapse;background:#fff;margin:16px 0">
+        <thead><tr><th style="text-align:left;padding:9px 12px;border-bottom:1px solid #e2e0d8">認定する段位</th><th style="text-align:center;padding:9px 12px;border-bottom:1px solid #e2e0d8">必要累積ポイント</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">初段</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">20</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">弐段</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">35</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">参段</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">50</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">四段</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">65</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">五段</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">80</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">六段</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">100</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">七段</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">120</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">八段</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">145</td></tr>
+          <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e0d8">九段</td><td style="text-align:center;padding:8px 12px;border-bottom:1px solid #e2e0d8">170</td></tr>
+          <tr><td style="padding:8px 12px">十段</td><td style="text-align:center;padding:8px 12px">200</td></tr>
+        </tbody>
+      </table>
+      <ol start="9">
+        <li>ポイントは、公式競技規則に則って実施された試合の報告が連盟に受理された後に加算する。</li>
+        <li>競技者が段位を取得した後も、次段位へのポイントは累積する。</li>
+      </ol>
+      <h3>第25条　不正行為</h3>
+      <ol>
+        <li>試合結果の偽造、虚偽の報告、不正な結果調整その他段位の公正性を損なう行為が確認された場合、連盟は当該不正行為に関与した競技者の段位を剥奪することができる。</li>
+      </ol>
+    </section>
+  </main>
+  <footer>算取かるた（Calculation-Karuta）</footer>
+</body>
+</html>
