@@ -44,6 +44,12 @@ def fields(body):
 def normalize_name(value):
     return " ".join(value.casefold().split())
 
+def correction_snapshot(match):
+    return {k:copy.deepcopy(v) for k,v in match.items() if k!="corrections"}
+
+def ordered_issues(issues):
+    return sorted(issues,key=lambda item:item["number"])
+
 def need(f,k):
     v=f.get(k,"").strip()
     if not v or v=="_No response_": raise ValueError("「"+k+"」が入力されていません")
@@ -228,7 +234,7 @@ def process(number):
             if str(m.get("organizer_id"))!=actor: raise ValueError("試合を訂正できるのは元の報告者本人だけです")
             action=need(f,"処理").lstrip("-• ").strip(); reason=need(f,"訂正理由")
             if m.get("status")!="valid": raise ValueError("取消済みの試合は訂正・取消できません")
-            before={k:copy.deepcopy(v) for k,v in m.items() if k!="corrections"}
+            before=correction_snapshot(m)
             if action=="取消": m["status"]="cancelled"
             elif action=="訂正":
                 nf=dict(f); nf["競技者Aの番号"]=m["competitor_a"]; nf["競技者Bの番号"]=m["competitor_b"]
@@ -271,7 +277,7 @@ def reconcile():
         if len(issues)<100: break
         page+=1
     failures=[]
-    for issue in sorted(pending,key=lambda item:item["number"]):
+    for issue in ordered_issues(pending):
         try: process(issue["number"])
         except Exception as exc:
             failures.append((issue["number"],repr(exc)))
@@ -348,6 +354,20 @@ def self_test():
     assert corrected["date"]==base["date"] and corrected["time"]==base["time"]
     assert corrected["venue"]==base["venue"] and corrected["rounds"][1]==[6,3]
     assert corrected["rounds"][0]==base["rounds"][0]
+    blank_fields=fields("### 開催日\\n_No response_\\n### 開始時刻\\n_No response_\\n### 開催地\\n_No response_")
+    assert blank_fields=={"開催日":"","開始時刻":"","開催地":""}
+    no_response={k:"_No response_" for k in ("開催日","開始時刻","開催地")}
+    no_response.update({f"第{i}戦・{side}の取得枚数":"_No response_" for i in range(1,6) for side in ("A","B")})
+    preserved=make_match(no_response,{"x":{},"y":{}},"x","y",base)
+    assert preserved["date"]==base["date"] and preserved["time"]==base["time"] and preserved["venue"]==base["venue"]
+    assert preserved["rounds"]==base["rounds"]
+    try:
+        make_match({**no_response,"開催日":"2026-2-1"},{"x":{},"y":{}},"x","y",base)
+        raise AssertionError("non-zero-padded date was accepted")
+    except ValueError: pass
+    snap=correction_snapshot({"match_id":"m","corrections":[{"before":{"old":1}}],"venue":"A"})
+    assert "corrections" not in snap and snap["venue"]=="A"
+    assert [x["number"] for x in ordered_issues([{"number":9},{"number":2},{"number":5}])]==[2,5,9]
     print("CKF self-tests passed")
 
 if __name__=="__main__":
