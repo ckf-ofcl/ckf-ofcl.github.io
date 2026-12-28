@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="算取かるた（Calculation-Karuta）の競技規則。">
+  <meta name="theme-color" content="#14243a">
+  <title>競技規則 | 算取かるた</title>
+  <style>
+    :root{color-scheme:light;--navy:#14243a;--ink:#202a36;--muted:#687587;--gold:#b69a61;--paper:#f6f5f1;--line:#e2e0d8;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85}
+    a{color:inherit}
+    header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+    .bar{max-width:1040px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{font-weight:700;letter-spacing:.06em;text-decoration:none}
+    nav a{font-size:.9rem;color:#e4e8ee;text-decoration:none;margin-left:22px}
+    main{max-width:900px;margin:0 auto;padding:64px 24px 90px}
+    .eyebrow{color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.25;letter-spacing:.04em;margin:12px 0}
+    .lead{font-size:1.08rem;color:var(--muted);margin:0 0 42px}
+    section{padding:30px 0;border-top:1px solid var(--line)}
+    h2{font-size:1.35rem;color:var(--navy);margin:0 0 16px}
+    h3{font-size:1.05rem;margin:22px 0 8px}
+    p{margin:8px 0 14px}
+    ul,ol{padding-left:1.5em;margin:8px 0}
+    li{padding-left:3px;margin:5px 0}
+    .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 36px}
+    .fact{background:var(--white);border:1px solid var(--line);padding:18px 20px}
+    .fact strong{display:block;color:var(--navy);font-size:1.35rem}
+    .fact span{color:var(--muted);font-size:.88rem}
+    .note{background:#fff;border-left:3px solid var(--gold);padding:15px 18px;margin:18px 0}
+    .pending{color:var(--muted);font-size:.94rem}
+    footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:.85rem}
+    @media(max-width:600px){.bar{align-items:flex-start;flex-direction:column}.bar nav a{margin:0 18px 0 0}.facts{grid-template-columns:1fr}main{padding:42px 20px 64px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="index.html">算取かるた</a>
+      <nav aria-label="メインナビゲーション"><a href="index.html">トップページ</a><a href="rule.html" aria-current="page">競技規則</a></nav>
+    </div>
+  </header>
+  <main>
+    <div class="eyebrow">Official Rules</div>
+    <h1>競技規則</h1>
+    <p class="lead">算取かるた（Calculation-Karuta）の基本的な競技方式および用具・試合構成を定める。</p>
+
+    <div class="facts">
+      <div class="fact"><strong>2人</strong><span>一度に競技する競技者数</span></div>
+      <div class="fact"><strong>5戦</strong><span>1試合を構成する戦の数</span></div>
+      <div class="fact"><strong>9回</strong><span>1戦で行う読み取りの回数</span></div>
+      <div class="fact"><strong>81枚</strong><span>競技札の総数</span></div>
+    </div>
+
+    <section>
+      <h2>第1章　競技の概要</h2>
+      <p>算取かるたは、読み札に示された二つの数を乗算し、その積に一致する競技札を、二人の競技者が取り合う競技である。</p>
+      <p>競技者は読み上げられた数から積を求め、競技台に配置された競技札の中から該当する札を取得する。取得した競技札の枚数を得点として競う。</p>
+    </section>
+
+    <section>
+      <h2>第2章　競技用具</h2>
+      <h3>第1条　競技札</h3>
+      <ol>
+        <li>競技札は、1から81までの整数をそれぞれ一つずつ記した81枚とする。</li>
+        <li>競技札の寸法は、縦73 mm、横52 mmとする。</li>
+        <li>札の表面は白色とし、主たる数字は漢数字で縦書きにする。その下に、対応するアラビア数字を小さく横書きで表示する。</li>
+      </ol>
+      <h3>第2条　読み札</h3>
+      <ol>
+        <li>読み札は、1から9までの整数をそれぞれ一つずつ記した9枚一組のものを二組用いる。</li>
+        <li>読み札の寸法は、縦73 mm、横52 mmとする。</li>
+        <li>表面の基本的な意匠は競技札と共通とする。</li>
+      </ol>
+      <h3>第3条　競技台</h3>
+      <ol>
+        <li>競技台の寸法は、幅600 mm、奥行850 mmとする。</li>
+        <li>競技札は9行9列、合計81枚に配置する。</li>
+        <li>競技札同士の間隔は、縦横ともに5 mmとする。</li>
+        <li>競技札の配置範囲は、幅508 mm、奥行697 mmとする。</li>
+        <li>二人の競技者は競技台を挟んで向かい合い、双方が競技札を取得できる配置とする。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>第3章　競技の進行</h2>
+      <h3>第4条　読み札の使用</h3>
+      <ol>
+        <li>一回の読み取りでは、二組の読み札から一枚ずつ使用する。</li>
+        <li>最初に引いた読み札の数を二回、次に引いた読み札の数を一回読み上げる。</li>
+        <li>読み上げられた順序にかかわらず、二つの数を乗算して得られる積を取得対象とする。</li>
+        <li>例として、最初の札が「1」、次の札が「2」である場合、「1・1・2」と読み上げ、1×2の答えである「2」の競技札が取得対象となる。</li>
+        <li>一度使用した読み札は、その戦の間は再使用しない。</li>
+      </ol>
+      <h3>第5条　競技札の取得</h3>
+      <ol>
+        <li>競技者は、読み上げられた二つの数の積に一致する競技札を取得する。</li>
+        <li>正しい競技札を取得した競技者に1点を与える。</li>
+        <li>取得された競技札は、得点の記録後、元の配置位置に戻す。</li>
+        <li>競技札は取得によって消費されず、同じ戦の中で再び取得対象となり得る。</li>
+      </ol>
+      <div class="note">読み札は一戦につき各組9枚を使い切る。一方、競技札81枚は各回の取得後も配置に戻され、常に競技台上に存在する。</div>
+    </section>
+
+    <section>
+      <h2>第4章　戦および試合</h2>
+      <h3>第6条　一戦の構成</h3>
+      <ol>
+        <li>一戦は、9回の読み取りによって構成する。</li>
+        <li>一戦の終了時には、二組の読み札をそれぞれ9枚すべて使用している。</li>
+        <li>一戦の終了後、競技札81枚をすべて並べ直す。次の戦では、前の戦と異なる配置にする。</li>
+        <li>次の戦を始める際には、二組の読み札をそれぞれ9枚そろえた状態に戻す。</li>
+      </ol>
+      <h3>第7条　一試合の構成</h3>
+      <ol>
+        <li>一試合は、合計5戦で構成する。</li>
+        <li>各戦で得た得点を合計し、5戦終了時の総得点によって勝敗を決定する。</li>
+        <li>一試合における通常の最大得点は45点とする。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>第5章　競技者および競技形式</h2>
+      <h3>第8条　競技者数</h3>
+      <ol>
+        <li>一度に競技する競技者は、個人戦・団体戦の別を問わず、必ず二人とする。</li>
+        <li>団体戦においても、一つの競技に参加するのは各チームから一人ずつとする。</li>
+        <li>団体戦全体の勝敗の集計方法など、複数の競技をまとめる方式は別途定める。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>第6章　未制定事項</h2>
+      <p class="pending">以下の事項は、現時点で詳細な規則が確定していない。正式な規則として扱うには、別途決定する必要がある。</p>
+      <ul>
+        <li>読み手および審判の配置・役割</li>
+        <li>読み札の引き方および読み上げの開始・終了合図</li>
+        <li>競技札の取得動作の詳細</li>
+        <li>誤取得、先取り、妨害などの反則と処置</li>
+        <li>二人が同時に札へ触れた場合の判定</li>
+        <li>読み間違い、競技の中断などが発生した場合の処置</li>
+        <li>5戦終了時に同点となった場合の決定方法</li>
+        <li>競技時間および戦間の準備時間</li>
+        <li>団体戦における複数試合の得点集計方法</li>
+      </ul>
+    </section>
+  </main>
+  <footer>算取かるた（Calculation-Karuta）</footer>
+</body>
+</html>
