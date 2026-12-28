@@ -1,0 +1,90 @@
+name: 試合成績訂正・取消
+description: 自分が報告した試合を訂正または取り消します。
+title: "[CKF] 試合成績訂正・取消"
+body:
+  - type: input
+    id: match
+    attributes:
+      label: 対象試合番号
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: 処理
+      options:
+        - 訂正
+        - 取消
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 訂正理由
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: 開催日
+    validations: { required: false }
+  - type: input
+    id: time
+    attributes:
+      label: 開始時刻
+    validations: { required: false }
+  - type: input
+    id: venue
+    attributes:
+      label: 開催地
+    validations: { required: false }
+  - type: input
+    id: a1
+    attributes:
+      label: 第1戦・Aの取得枚数
+    validations: { required: false }
+  - type: input
+    id: b1
+    attributes:
+      label: 第1戦・Bの取得枚数
+    validations: { required: false }
+  - type: input
+    id: a2
+    attributes:
+      label: 第2戦・Aの取得枚数
+    validations: { required: false }
+  - type: input
+    id: b2
+    attributes:
+      label: 第2戦・Bの取得枚数
+    validations: { required: false }
+  - type: input
+    id: a3
+    attributes:
+      label: 第3戦・Aの取得枚数
+    validations: { required: false }
+  - type: input
+    id: b3
+    attributes:
+      label: 第3戦・Bの取得枚数
+    validations: { required: false }
+  - type: input
+    id: a4
+    attributes:
+      label: 第4戦・Aの取得枚数
+    validations: { required: false }
+  - type: input
+    id: b4
+    attributes:
+      label: 第4戦・Bの取得枚数
+    validations: { required: false }
+  - type: input
+    id: a5
+    attributes:
+      label: 第5戦・Aの取得枚数
+    validations: { required: false }
+  - type: input
+    id: b5
+    attributes:
+      label: 第5戦・Bの取得枚数
+    validations: { required: false }
