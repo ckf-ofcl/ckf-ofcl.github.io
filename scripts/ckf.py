@@ -354,7 +354,7 @@ def self_test():
     assert corrected["date"]==base["date"] and corrected["time"]==base["time"]
     assert corrected["venue"]==base["venue"] and corrected["rounds"][1]==[6,3]
     assert corrected["rounds"][0]==base["rounds"][0]
-    blank_fields=fields("### 開催日\\n_No response_\\n### 開始時刻\\n_No response_\\n### 開催地\\n_No response_")
+    blank_fields=fields("### 開催日\n_No response_\n### 開始時刻\n_No response_\n### 開催地\n_No response_")
     assert blank_fields=={"開催日":"","開始時刻":"","開催地":""}
     no_response={k:"_No response_" for k in ("開催日","開始時刻","開催地")}
     no_response.update({f"第{i}戦・{side}の取得枚数":"_No response_" for i in range(1,6) for side in ("A","B")})
