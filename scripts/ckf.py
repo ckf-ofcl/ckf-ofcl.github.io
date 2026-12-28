@@ -135,7 +135,7 @@ def validate():
             assert sum(p[0] for p in m["rounds"])==m["score_a"] and sum(p[1] for p in m["rounds"])==m["score_b"]
             assert m["score_a"]!=m["score_b"]
     rc,rm,rr=copy.deepcopy(comps),copy.deepcopy(matches),copy.deepcopy(certs)
-    replay(rm and rc or rc,rm,rr,copy.deepcopy(meta))
+    replay(rc,rm,rr,copy.deepcopy(meta))
     for cid,c in comps.items():
         for k in ("rank","rank_name","points","zero_streak","next_promotion_at","promotion_mode","rank_history"):
             assert c.get(k)==rc[cid].get(k),f"{cid}:{k}"
@@ -248,6 +248,8 @@ def page(title,body):
 
 def build():
     import shutil
+    import qrcode
+    from qrcode.image.svg import SvgPathImage
     out=ROOT/"_site"
     if out.exists(): shutil.rmtree(out)
     out.mkdir()
@@ -285,7 +287,10 @@ def build():
     for certid,c in sorted(certs.items()):
         person=comps[c["competitor_id"]]["name"]; status="有効" if c["status"]=="valid" else "無効"
         certrows.append(f'<tr><td><a href="/certificates/{certid}/">{certid}</a></td><td>{html.escape(person)}</td><td>{c["rank_name"]}</td><td>{c["date"]}</td><td>{status}</td></tr>')
-        write(f"certificates/{certid}/index.html",page(certid,f'<h1>段位証明書</h1><div class="card"><h2>{c["rank_name"]}</h2><h2>{html.escape(person)}</h2><p>競技者番号：{c["competitor_id"]}</p><p>取得日：{c["date"]}</p><p>証明書番号：{certid}</p><p>発行者：算取かるた連盟</p><p>状態：{status}</p><p>オンライン照会ページです。印刷機能からPDF保存できます。</p></div>'))
+        qr=qrcode.QRCode(box_size=5,border=2); qr.add_data(f"{BASE}/certificates/{certid}/"); qr.make(fit=True)
+        qp=out/"certificates"/certid/"qr.svg"; qp.parent.mkdir(parents=True,exist_ok=True)
+        qr.make_image(image_factory=SvgPathImage).save(str(qp))
+        write(f"certificates/{certid}/index.html",page(certid,f'<h1>段位証明書</h1><div class="card"><h2>{c["rank_name"]}</h2><h2>{html.escape(person)}</h2><p>競技者番号：{c["competitor_id"]}</p><p>取得日：{c["date"]}</p><p>証明書番号：{certid}</p><p>発行者：算取かるた連盟</p><p>状態：{status}</p><img src="qr.svg" alt="証明書照会用QRコード" width="150"><p>オンライン照会ページです。印刷機能からPDF保存できます。</p></div>'))
     write("certificates/index.html",page("証明書照会",f'<h1>段位証明書照会</h1><table><tr><th>番号</th><th>氏名</th><th>段位</th><th>取得日</th><th>状態</th></tr>{"".join(certrows) or "<tr><td colspan=5>証明書はありません。</td></tr>"}</table>'))
     forms=[("competitor-registration.yml","競技者登録"),("competitor-correction.yml","競技者情報訂正"),("match-report.yml","試合成績報告"),("match-correction.yml","試合成績訂正・取消")]
     links="".join(f'<p><a class="button" href="https://github.com/{REPO}/issues/new?template={f}">{label}</a></p>' for f,label in forms)
