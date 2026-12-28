@@ -115,18 +115,18 @@ def replay(comps,matches,certs,meta):
                 else: s["next"]=None
             if before!=s["rank"]:
                 s["history"].append({"match_id":mid,"date":m["date"],"from":before,"to":s["rank"],"points":s["points"]})
-    wanted=set(promotions)
-    existing={(c["competitor_id"],c["rank"],c["source_match_id"]):k for k,c in certs.items()}
-    for cid,rank,mid in promotions:
-        key=(cid,rank,mid)
-        if key not in existing:
+    attained={}
+    for cid,rank,mid in promotions: attained.setdefault((cid,rank),[]).append(mid)
+    existing={(c["competitor_id"],c["rank"]):k for k,c in certs.items()}
+    for (cid,rank),mids in attained.items():
+        if (cid,rank) not in existing:
             n=meta["next_certificate"]; meta["next_certificate"]+=1
             certid=f"CKF-C-{n:06d}"
+            first=sorted(mids,key=lambda mid:(matches[mid]["date"],matches[mid]["time"],matches[mid].get("created_at",""),mid))[0]
             certs[certid]={"certificate_id":certid,"competitor_id":cid,"rank":rank,"rank_name":RANKS[rank],
-                "source_match_id":mid,"date":matches[mid]["date"],"status":"valid"}
+                "source_match_id":first,"date":matches[first]["date"],"status":"valid"}
     for cert in certs.values():
-        key=(cert["competitor_id"],cert["rank"],cert["source_match_id"])
-        cert["status"]="valid" if key in wanted else "invalid"
+        cert["status"]="valid" if (cert["competitor_id"],cert["rank"]) in attained else "invalid"
     for cid,s in state.items():
         comps[cid].update(rank=s["rank"],rank_name=RANKS[s["rank"]],points=s["points"],
             zero_streak=s["streak"],next_promotion_at=s["next"],promotion_mode=s["mode"],rank_history=s["history"])
