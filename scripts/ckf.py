@@ -143,6 +143,7 @@ def validate():
         if m["status"]=="valid":
             for k in ("rank_a_at_start","rank_b_at_start","points_a","points_b","result"): assert m.get(k)==rm[mid].get(k),f"{mid}:{k}"
     for certid,c in certs.items(): assert certid==c["certificate_id"] and c["competitor_id"] in comps and c["status"] in ("valid","invalid")
+    for certid,c in certs.items(): assert c.get("status")==rr.get(certid,{}).get("status"),f"{certid}: certificate status"
     assert meta.get("schema_version")==1
     print("CKF data validation passed")
 
@@ -196,7 +197,7 @@ def process(number):
         elif "競技者Aの番号" in f:
             m=make_match(f,comps)
             for old in matches.values():
-                if old.get("status")=="valid" and old["date"]==m["date"] and old["time"]==m["time"] and {old["competitor_a"],old["competitor_b"]}=={m["competitor_a"],m["competitor_b"]}:
+                if old.get("status")=="valid" and old["date"]==m["date"] and old["time"]==m["time"] and ({old["competitor_a"],old["competitor_b"]}&{m["competitor_a"],m["competitor_b"]}):
                     raise ValueError("同一競技者による同時刻の試合が登録済みです")
             mid=f"CKF-M-{meta['next_match']:06d}"; meta["next_match"]+=1
             m.update(match_id=mid,status="valid",organizer_id=actor,organizer_login=login,issue=number,created_at=now,corrections=[])
@@ -214,7 +215,7 @@ def process(number):
                 nf=dict(f); nf["競技者Aの番号"]=m["competitor_a"]; nf["競技者Bの番号"]=m["competitor_b"]
                 new=make_match(nf,comps,m["competitor_a"],m["competitor_b"])
                 for other_id,other in matches.items():
-                    if other_id!=mid and other.get("status")=="valid" and other["date"]==new["date"] and other["time"]==new["time"] and {other["competitor_a"],other["competitor_b"]}=={m["competitor_a"],m["competitor_b"]}:
+                    if other_id!=mid and other.get("status")=="valid" and other["date"]==new["date"] and other["time"]==new["time"] and ({other["competitor_a"],other["competitor_b"]}&{m["competitor_a"],m["competitor_b"]}):
                         raise ValueError("訂正後の日時に同じ競技者の試合が登録済みです")
                 for k,v in new.items(): m[k]=v
             else: raise ValueError("処理は訂正または取消を選択してください")
