@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="算取かるた（Calculation-Karuta）の公式ページ。競技の概要と競技規則を掲載。">
+  <meta name="theme-color" content="#14243a">
+  <title>算取かるた | Calculation-Karuta</title>
+  <style>
+    :root{color-scheme:light;--navy:#14243a;--ink:#202a36;--muted:#687587;--gold:#b69a61;--paper:#f6f5f1;--line:#e2e0d8;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85}
+    a{color:inherit}
+    header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+    .bar{max-width:1040px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .brand{font-weight:700;letter-spacing:.06em;text-decoration:none}
+    nav a{font-size:.9rem;color:#e4e8ee;text-decoration:none;margin-left:22px}
+    .hero{background:var(--navy);color:#fff;padding:100px 24px 112px}
+    .hero-inner{max-width:1040px;margin:auto}
+    .eyebrow{color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(2.7rem,8vw,5.7rem);line-height:1.15;letter-spacing:.08em;margin:18px 0 8px}
+    .english{font-size:clamp(1rem,2.4vw,1.35rem);letter-spacing:.12em;color:#d5dce5}
+    .intro{max-width:610px;color:#e0e5eb;font-size:1.05rem;margin:30px 0 34px}
+    .cta{display:inline-block;background:var(--gold);color:#14243a;text-decoration:none;font-weight:700;padding:12px 24px;letter-spacing:.04em}
+    main{max-width:1040px;margin:auto;padding:68px 24px 90px}
+    section{margin-bottom:62px}
+    h2{font-size:1.5rem;color:var(--navy);margin:0 0 18px}
+    .overview{max-width:760px;color:#465365}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+    .stat{background:var(--white);border:1px solid var(--line);padding:20px}
+    .stat strong{display:block;color:var(--navy);font-size:1.8rem;line-height:1.4}
+    .stat span{font-size:.88rem;color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .step{border-top:2px solid var(--gold);padding:16px 0}
+    .step small{color:var(--gold);font-weight:700;letter-spacing:.12em}
+    .step h3{font-size:1.08rem;color:var(--navy);margin:8px 0}
+    .step p{font-size:.94rem;color:var(--muted);margin:0}
+    .rules-link{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);padding:22px 24px;text-decoration:none}
+    .rules-link strong{color:var(--navy);font-size:1.08rem}
+    .rules-link span{color:var(--muted);font-size:.9rem}
+    footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:.85rem}
+    @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}.hero{padding:76px 22px 84px}}
+    @media(max-width:520px){.bar{align-items:flex-start;flex-direction:column}.bar nav a{margin:0 18px 0 0}.rules-link{align-items:flex-start;flex-direction:column;gap:6px}main{padding:52px 20px 68px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="index.html">算取かるた</a>
+      <nav aria-label="メインナビゲーション"><a href="index.html" aria-current="page">トップページ</a><a href="rule.html">競技規則</a></nav>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Calculation-Karuta</div>
+      <h1>算取かるた</h1>
+      <div class="english">CALCULATION-KARUTA</div>
+      <p class="intro">計算の正確さと反応の速さを競う、二人対戦のかるた競技。読み上げられた二つの数を掛け合わせ、その答えとなる札を取り合う。</p>
+      <a class="cta" href="rule.html">競技規則を読む　→</a>
+    </div>
+  </div>
+  <main>
+    <section>
+      <h2>競技について</h2>
+      <p class="overview">算取かるたでは、1から81までの数字が記された81枚の競技札を並べる。二組の読み札からそれぞれ一枚ずつ数を引き、最初の数を二度、次の数を一度読み上げる。競技者は二つの数の積を計算し、その答えに一致する競技札を取得する。</p>
+      <div class="stats">
+        <div class="stat"><strong>2人</strong><span>一度に競技する人数</span></div>
+        <div class="stat"><strong>81枚</strong><span>競技札の総数</span></div>
+        <div class="stat"><strong>9回</strong><span>一戦の読み取り回数</span></div>
+        <div class="stat"><strong>5戦</strong><span>一試合の戦数</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>競技の流れ</h2>
+      <div class="steps">
+        <div class="step">
+          <small>01 / READ</small>
+          <h3>二つの数を読む</h3>
+          <p>二組の読み札から一枚ずつ引き、最初の数を二回、次の数を一回読み上げる。</p>
+        </div>
+        <div class="step">
+          <small>02 / CALCULATE</small>
+          <h3>積を計算する</h3>
+          <p>読み上げられた二つの数を掛け合わせ、取得する競技札の数字を求める。</p>
+        </div>
+        <div class="step">
+          <small>03 / TAKE</small>
+          <h3>該当する札を取る</h3>
+          <p>答えと一致する競技札を取り、取得した競技者に1点を与える。</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <a class="rules-link" href="rule.html">
+        <strong>競技規則</strong>
+        <span>用具・競技の進行・試合構成の詳細を見る　→</span>
+      </a>
+    </section>
+  </main>
+  <footer>算取かるた（Calculation-Karuta）</footer>
+</body>
+</html>
