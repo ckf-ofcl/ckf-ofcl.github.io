@@ -1,0 +1,63 @@
+name: 入会申請
+description: 算取かるた連盟への個人・団体入会を申請する
+title: "[入会申請] "
+labels: ["membership", "pending"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 申請前に確認してください
+        この申請はGitHub Issueとして公開されます。入力内容は第三者にも閲覧できます。
+        本名、住所、電話番号、メールアドレス、生年月日、学校名などの個人情報は入力しないでください。
+        GitHubアカウント名を申請者識別に使用します。
+  - type: dropdown
+    id: membership_type
+    attributes:
+      label: 入会区分
+      options:
+        - 個人会員
+        - 団体会員
+    validations:
+      required: true
+  - type: input
+    id: display_name
+    attributes:
+      label: 公開用氏名または団体名
+      description: 公開されても差し支えない名称を入力してください。
+      placeholder: 例）山田 / ○○算取かるた会
+    validations:
+      required: true
+  - type: input
+    id: github_account
+    attributes:
+      label: 申請者のGitHubユーザー名
+      description: 団体申請の場合は代表者のGitHubユーザー名を入力してください。
+      placeholder: username
+    validations:
+      required: true
+  - type: input
+    id: representative
+    attributes:
+      label: 団体代表者の公開用表示名（団体会員のみ）
+      description: 個人会員の場合は空欄にしてください。公開可能な表示名のみ入力してください。
+    validations:
+      required: false
+  - type: textarea
+    id: statement
+    attributes:
+      label: 申請理由・連盟への連絡事項
+      description: 公開されても差し支えない内容に限ります。
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: 確認事項
+      options:
+        - label: 入力内容が公開されることを理解しました。
+          required: true
+        - label: 個人情報や秘密情報を入力していません。
+          required: true
+        - label: 連盟の規則および会員制度を確認しました。
+          required: true
