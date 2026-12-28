@@ -45,9 +45,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python scripts/ckf.py reconcile
+      - run: python scripts/ckf.py test
       - run: python scripts/ckf.py validate
       - run: python scripts/ckf.py build
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
