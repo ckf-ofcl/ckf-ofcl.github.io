@@ -63,8 +63,12 @@ def integer(f,k):
 
 def make_match(f,comps,a=None,b=None,base=None):
     base=base or {}
-    d=f.get("開催日","").strip() or base.get("date","")
-    t=f.get("開始時刻","").strip() or base.get("time","")
+    d=f.get("開催日","").strip()
+    t=f.get("開始時刻","").strip()
+    if d=="_No response_": d=""
+    if t=="_No response_": t=""
+    d=d or base.get("date","")
+    t=t or base.get("time","")
     try:
         parsed_date=datetime.strptime(d,"%Y-%m-%d")
         parsed_time=datetime.strptime(t,"%H:%M")
@@ -72,7 +76,9 @@ def make_match(f,comps,a=None,b=None,base=None):
     except ValueError: raise ValueError("開催日はYYYY-MM-DD、開始時刻はHH:MMで入力してください")
     event_at=datetime.strptime(d+" "+t,"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Tokyo"))
     if event_at > datetime.now(ZoneInfo("Asia/Tokyo")): raise ValueError("未来の開催日時は登録できません")
-    venue=f.get("開催地","").strip() or base.get("venue","")
+    venue=f.get("開催地","").strip()
+    if venue=="_No response_": venue=""
+    venue=venue or base.get("venue","")
     if not venue or len(venue)>120: raise ValueError("開催地は1〜120文字で入力してください")
     a=a or need(f,"競技者Aの番号"); b=b or need(f,"競技者Bの番号")
     if a==b or a not in comps or b not in comps: raise ValueError("競技者番号が不正か、未登録です")
