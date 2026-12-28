@@ -1,7 +1,6 @@
 name: 入会申請
 description: 算取かるた連盟への個人・団体入会を申請する
 title: "[入会申請] "
-labels: ["membership", "pending"]
 body:
   - type: markdown
     attributes:
@@ -47,7 +46,6 @@ body:
     attributes:
       label: 申請理由・連盟への連絡事項
       description: 公開されても差し支えない内容に限ります。
-      render: text
     validations:
       required: false
   - type: checkboxes
