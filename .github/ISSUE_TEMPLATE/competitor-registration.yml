@@ -1,0 +1,10 @@
+name: 競技者登録
+description: 新しい競技者を登録します。
+title: "[CKF] 競技者登録"
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 氏名
+    validations:
+      required: true
