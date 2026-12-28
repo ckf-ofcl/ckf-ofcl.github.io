@@ -51,17 +51,26 @@ def integer(f,k):
     if not 0<=n<=9: raise ValueError("取得枚数は0〜9で入力してください")
     return n
 
-def make_match(f,comps,a=None,b=None):
-    d=need(f,"開催日"); t=need(f,"開始時刻")
+def make_match(f,comps,a=None,b=None,base=None):
+    base=base or {}
+    d=f.get("開催日","").strip() or base.get("date","")
+    t=f.get("開始時刻","").strip() or base.get("time","")
     try: datetime.strptime(d,"%Y-%m-%d"); datetime.strptime(t,"%H:%M")
     except ValueError: raise ValueError("開催日はYYYY-MM-DD、開始時刻はHH:MMで入力してください")
-    venue=need(f,"開催地")
-    if len(venue)>120: raise ValueError("開催地は120文字以内です")
+    venue=f.get("開催地","").strip() or base.get("venue","")
+    if not venue or len(venue)>120: raise ValueError("開催地は1〜120文字で入力してください")
     a=a or need(f,"競技者Aの番号"); b=b or need(f,"競技者Bの番号")
     if a==b or a not in comps or b not in comps: raise ValueError("競技者番号が不正か、未登録です")
     rounds=[]
+    old_rounds=base.get("rounds",[])
     for i in range(1,6):
-        pair=[integer(f,f"第{i}戦・Aの取得枚数"),integer(f,f"第{i}戦・Bの取得枚数")]
+        previous=old_rounds[i-1] if len(old_rounds)>=i else [None,None]
+        pair=[]
+        for side,label in enumerate(("A","B")):
+            key=f"第{i}戦・{label}の取得枚数"
+            raw=f.get(key,"").strip()
+            pair.append(integer(f,key) if raw and raw!="_No response_" else previous[side])
+        if any(x is None for x in pair): raise ValueError(f"第{i}戦の取得枚数が不足しています")
         if sum(pair)!=9: raise ValueError(f"第{i}戦の両者の取得枚数の合計は9でなければなりません")
         rounds.append(pair)
     sa=sum(x[0] for x in rounds); sb=sum(x[1] for x in rounds)
@@ -213,7 +222,7 @@ def process(number):
             if action=="取消": m["status"]="cancelled"
             elif action=="訂正":
                 nf=dict(f); nf["競技者Aの番号"]=m["competitor_a"]; nf["競技者Bの番号"]=m["competitor_b"]
-                new=make_match(nf,comps,m["competitor_a"],m["competitor_b"])
+                new=make_match(nf,comps,m["competitor_a"],m["competitor_b"],m)
                 for other_id,other in matches.items():
                     if other_id!=mid and other.get("status")=="valid" and other["date"]==new["date"] and other["time"]==new["time"] and ({other["competitor_a"],other["competitor_b"]}&{m["competitor_a"],m["competitor_b"]}):
                         raise ValueError("訂正後の日時に同じ競技者の試合が登録済みです")
@@ -317,6 +326,12 @@ def self_test():
         mid=f"m{i+8:02d}";m[mid]={"match_id":mid,"date":f"2026-01-{i+8:02d}","time":"12:00","competitor_a":"x","competitor_b":"y","score_a":15,"score_b":30,"rounds":[[3,6]]*5,"status":"valid"}
     replay(c,m,{},{"next_certificate":1})
     assert c["x"]["rank"]==0 and c["x"]["points"]==21 and c["x"]["next_promotion_at"]==41
+    base={"date":"2026-02-01","time":"13:00","venue":"Test venue","rounds":[[6,3],[5,4],[7,2],[4,5],[8,1]]}
+    partial={"開催日":"","開始時刻":"","開催地":"","第2戦・Aの取得枚数":"6","第2戦・Bの取得枚数":"3"}
+    corrected=make_match(partial,{"x":{},"y":{}},"x","y",base)
+    assert corrected["date"]==base["date"] and corrected["time"]==base["time"]
+    assert corrected["venue"]==base["venue"] and corrected["rounds"][1]==[6,3]
+    assert corrected["rounds"][0]==base["rounds"][0]
     print("CKF self-tests passed")
 
 if __name__=="__main__":
