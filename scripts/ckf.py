@@ -2,6 +2,7 @@
 """Calculation-Karuta Federation registry: issue intake, ranking, validation and Pages build."""
 import argparse, copy, html, json, os, re, subprocess, sys, urllib.request
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -38,7 +39,10 @@ def fields(body):
             key=m.group(1); lines=[]
         elif key is not None: lines.append(line)
     if key is not None: out[key]="\n".join(lines).strip()
-    return out
+    return {k: ("" if v == "_No response_" else v) for k,v in out.items()}
+
+def normalize_name(value):
+    return " ".join(value.casefold().split())
 
 def need(f,k):
     v=f.get(k,"").strip()
@@ -55,8 +59,13 @@ def make_match(f,comps,a=None,b=None,base=None):
     base=base or {}
     d=f.get("開催日","").strip() or base.get("date","")
     t=f.get("開始時刻","").strip() or base.get("time","")
-    try: datetime.strptime(d,"%Y-%m-%d"); datetime.strptime(t,"%H:%M")
+    try:
+        parsed_date=datetime.strptime(d,"%Y-%m-%d")
+        parsed_time=datetime.strptime(t,"%H:%M")
+        if parsed_date.strftime("%Y-%m-%d")!=d or parsed_time.strftime("%H:%M")!=t: raise ValueError
     except ValueError: raise ValueError("開催日はYYYY-MM-DD、開始時刻はHH:MMで入力してください")
+    event_at=datetime.strptime(d+" "+t,"%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Tokyo"))
+    if event_at > datetime.now(ZoneInfo("Asia/Tokyo")): raise ValueError("未来の開催日時は登録できません")
     venue=f.get("開催地","").strip() or base.get("venue","")
     if not venue or len(venue)>120: raise ValueError("開催地は1〜120文字で入力してください")
     a=a or need(f,"競技者Aの番号"); b=b or need(f,"競技者Bの番号")
@@ -186,8 +195,8 @@ def process(number):
     try:
         if "氏名" in f and "競技者番号" not in f:
             name=need(f,"氏名").strip()
-            norm=" ".join(name.casefold().split())
-            if not name or len(name)>80 or any(" ".join(c["name"].casefold().split())==norm for c in comps.values()):
+            norm=normalize_name(name)
+            if not name or len(name)>80 or any(normalize_name(c["name"])==norm for c in comps.values()):
                 raise ValueError("氏名が空欄・長すぎるか、同名の競技者が登録済みです")
             cid=f"CKF-P-{meta['next_competitor']:06d}"; meta["next_competitor"]+=1
             comps[cid]={"competitor_id":cid,"name":name,"registered_at":now,"rank":0,"rank_name":"零段","points":0,"zero_streak":0,"next_promotion_at":20,"promotion_mode":False,"rank_history":[]}
@@ -198,7 +207,7 @@ def process(number):
             if cid not in comps: raise ValueError("競技者番号が登録されていません")
             name=need(f,"新しい氏名").strip()
             if not name or len(name)>80: raise ValueError("氏名は1〜80文字です")
-            if any(k!=cid and c["name"].casefold()==name.casefold() for k,c in comps.items()): raise ValueError("同じ氏名の競技者が既に登録されています")
+            if any(k!=cid and normalize_name(c["name"])==normalize_name(name) for k,c in comps.items()): raise ValueError("同じ氏名の競技者が既に登録されています")
             old=comps[cid]["name"]; comps[cid]["name"]=name
             comps[cid].setdefault("corrections",[]).append({"old":old,"new":name,"reason":need(f,"訂正理由"),"issue":number,"actor":login,"at":now})
             event={"type":"competitor_corrected","competitor_id":cid}
@@ -218,7 +227,8 @@ def process(number):
             m=matches[mid]
             if str(m.get("organizer_id"))!=actor: raise ValueError("試合を訂正できるのは元の報告者本人だけです")
             action=need(f,"処理").lstrip("-• ").strip(); reason=need(f,"訂正理由")
-            before=copy.deepcopy(m)
+            if m.get("status")!="valid": raise ValueError("取消済みの試合は訂正・取消できません")
+            before={k:copy.deepcopy(v) for k,v in m.items() if k!="corrections"}
             if action=="取消": m["status"]="cancelled"
             elif action=="訂正":
                 nf=dict(f); nf["競技者Aの番号"]=m["competitor_a"]; nf["競技者Bの番号"]=m["competitor_b"]
@@ -252,15 +262,21 @@ def process(number):
         processed[key]["notified"]=True; save("processed.json",processed); git_commit(number)
 
 def reconcile():
-    page=1
+    page=1; pending=[]
     while True:
-        issues=api("GET",f"/repos/{REPO}/issues?state=open&per_page=100&page={page}")
+        issues=api("GET",f"/repos/{REPO}/issues?state=open&per_page=100&page={page}&sort=created&direction=asc")
         if not issues: break
-        for issue in issues:
-            if "pull_request" not in issue and issue.get("title","").startswith("[CKF]"):
-                process(issue["number"])
+        pending.extend(issue for issue in issues
+                       if "pull_request" not in issue and issue.get("title","").startswith("[CKF]"))
         if len(issues)<100: break
         page+=1
+    failures=[]
+    for issue in sorted(pending,key=lambda item:item["number"]):
+        try: process(issue["number"])
+        except Exception as exc:
+            failures.append((issue["number"],repr(exc)))
+            print(f"ERROR processing issue #{issue['number']}: {exc}",file=sys.stderr)
+    if failures: raise RuntimeError("再照合で処理できないIssueがあります: "+", ".join(f"#{n}" for n,_ in failures))
 
 def page(title,body):
     return f'''<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} | 算取かるた連盟</title><style>:root{{--n:#14243a;--g:#b69a61;--p:#f6f5f1;--l:#e2e0d8}}*{{box-sizing:border-box}}body{{margin:0;background:var(--p);color:#202a36;font:16px/1.8 sans-serif}}header,footer{{background:var(--n);color:white;padding:18px max(20px,calc((100% - 1000px)/2))}}a{{color:var(--n)}}main{{max-width:1000px;margin:auto;padding:45px 22px 75px}}h1,h2{{color:var(--n)}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}}.card{{background:white;border:1px solid var(--l);padding:18px}}table{{border-collapse:collapse;width:100%;background:white}}td,th{{padding:10px;border-bottom:1px solid var(--l);text-align:left}}.muted{{color:#687587}}.button{{display:inline-block;background:var(--n);color:white;padding:9px 14px;text-decoration:none;margin:4px}}</style><header><a style="color:white" href="/">算取かるた</a>　<a style="color:white" href="/rule.html">競技規則</a></header><main>{body}</main><footer>算取かるた連盟 · Calculation-Karuta Federation</footer></html>'''
