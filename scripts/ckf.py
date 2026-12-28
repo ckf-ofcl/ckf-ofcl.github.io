@@ -160,6 +160,7 @@ def notify(number,message,accepted):
 
 def process(number):
     issue=api("GET",f"/repos/{REPO}/issues/{number}")
+    if not issue.get("title","").startswith("[CKF]"): return
     processed=load("processed.json",{})
     key=str(number)
     if key in processed:
@@ -187,6 +188,7 @@ def process(number):
             if cid not in comps: raise ValueError("競技者番号が登録されていません")
             name=need(f,"新しい氏名").strip()
             if not name or len(name)>80: raise ValueError("氏名は1〜80文字です")
+            if any(k!=cid and c["name"].casefold()==name.casefold() for k,c in comps.items()): raise ValueError("同じ氏名の競技者が既に登録されています")
             old=comps[cid]["name"]; comps[cid]["name"]=name
             comps[cid].setdefault("corrections",[]).append({"old":old,"new":name,"reason":need(f,"訂正理由"),"issue":number,"actor":login,"at":now})
             event={"type":"competitor_corrected","competitor_id":cid}
@@ -211,6 +213,9 @@ def process(number):
             elif action=="訂正":
                 nf=dict(f); nf["競技者Aの番号"]=m["competitor_a"]; nf["競技者Bの番号"]=m["competitor_b"]
                 new=make_match(nf,comps,m["competitor_a"],m["competitor_b"])
+                for other_id,other in matches.items():
+                    if other_id!=mid and other.get("status")=="valid" and other["date"]==new["date"] and other["time"]==new["time"] and {other["competitor_a"],other["competitor_b"]}=={m["competitor_a"],m["competitor_b"]}:
+                        raise ValueError("訂正後の日時に同じ競技者の試合が登録済みです")
                 for k,v in new.items(): m[k]=v
             else: raise ValueError("処理は訂正または取消を選択してください")
             m.setdefault("corrections",[]).append({"before":before,"reason":reason,"issue":number,"actor":login,"at":now})
