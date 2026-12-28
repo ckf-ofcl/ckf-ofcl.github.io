@@ -1,0 +1,101 @@
+name: 試合成績報告
+description: 会員である試合主催者が公式規則に則った試合の成績を報告する
+title: "[成績報告] YYYY-MM-DD 対戦者名"
+labels: ["match-report", "pending"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 報告前に確認してください
+        報告できるのは試合主催者である連盟会員のみです。
+        このIssueと入力内容は公開されます。住所・電話番号・メールアドレスなどの個人情報や、非公開資料を添付しないでください。
+        競技者は会員でなくても試合に参加できます。成績は連盟の確認・承認後に正式記録および段位ポイントへ反映されます。
+  - type: input
+    id: organizer_github
+    attributes:
+      label: 主催者のGitHubユーザー名
+      placeholder: username
+    validations:
+      required: true
+  - type: input
+    id: organizer_member_id
+    attributes:
+      label: 主催者の会員番号
+    validations:
+      required: true
+  - type: input
+    id: match_date
+    attributes:
+      label: 試合日
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: 会場名（公開可能な名称）
+    validations:
+      required: true
+  - type: input
+    id: player_a
+    attributes:
+      label: 競技者Aの氏名または公開用登録名
+    validations:
+      required: true
+  - type: input
+    id: player_a_id
+    attributes:
+      label: 競技者Aの登録番号（未登録の場合は「未登録」）
+    validations:
+      required: true
+  - type: input
+    id: player_b
+    attributes:
+      label: 競技者Bの氏名または公開用登録名
+    validations:
+      required: true
+  - type: input
+    id: player_b_id
+    attributes:
+      label: 競技者Bの登録番号（未登録の場合は「未登録」）
+    validations:
+      required: true
+  - type: input
+    id: score_a
+    attributes:
+      label: 競技者Aの総得点
+      placeholder: "例：24"
+    validations:
+      required: true
+  - type: input
+    id: score_b
+    attributes:
+      label: 競技者Bの総得点
+      placeholder: "例：21"
+    validations:
+      required: true
+  - type: input
+    id: referee
+    attributes:
+      label: 審判の公開用氏名・登録名
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 得点記録・確認事項
+      description: 公開可能な記録内容を記載してください。個人情報を含む資料は添付しないでください。
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: 主催者による確認
+      options:
+        - label: 私は本試合の主催者であり、連盟会員です。
+          required: true
+        - label: 本報告は公式競技規則に則って実施された試合についてのものです。
+          required: true
+        - label: 報告内容は正確であり、公開可能な情報のみを記載しています。
+          required: true
