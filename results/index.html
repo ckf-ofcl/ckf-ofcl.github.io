@@ -18,10 +18,23 @@ main{max-width:900px;margin:auto;padding:62px 24px 90px}.eyebrow{color:var(--gol
 <main>
 <div class="eyebrow">Match Reports</div><h1>試合成績報告</h1>
 <p class="lead">公式競技規則に則って実施された試合の成績は、試合主催者である連盟会員が報告します。</p>
+<section><h2>承認済み試合記録</h2><div id="approved-matches" class="notice">試合記録を読み込んでいます。</div></section>
 <section><h2>報告の条件</h2><ul><li>報告者は試合主催者である連盟会員に限ります。</li><li>公式規則に則った試合は事前認可を必要としません。</li><li>競技者は非会員でも参加できます。</li><li>競技者双方による別途の確認は要求しません。</li><li>連盟が報告内容を確認・承認した後、正式記録および段位ポイントに反映します。</li></ul></section>
 <section><h2>報告の流れ</h2><ol><li>主催者がGitHubアカウントでログインします。</li><li>専用フォームに主催者の会員番号、試合日時、会場、競技者、得点、審判などを入力します。</li><li>報告は受付記録として登録され、連盟が内容を確認します。</li><li>承認された試合のみ正式記録となり、段位ポイントが反映されます。</li></ol></section>
 <div class="notice"><strong>公開情報に関する注意</strong><p class="muted">現在の受付方式では報告内容がGitHub Issueとして公開されます。住所、電話番号、メールアドレスなどの個人情報や、非公開の得点資料を投稿しないでください。競技者名は公開可能な登録名を使用してください。</p></div>
 <a class="action" href="https://github.com/ckf-ofcl/ckf-ofcl.github.io/issues/new?template=match-result-report.yml">試合成績を報告する</a>
 <p class="muted">受付状況はGitHubの該当Issueで確認できます。正式記録は連盟による承認後に別途掲載されます。</p>
 </main><footer>算取かるた連盟</footer>
+<script>
+fetch("../data/matches.json").then(r=>{if(!r.ok)throw new Error("load");return r.json()}).then(data=>{
+ const root=document.getElementById("approved-matches");root.textContent="";
+ const matches=Array.isArray(data.matches)?data.matches:[];
+ if(!matches.length){root.textContent="現在、公開されている承認済み試合記録はありません。";return}
+ matches.filter(m=>m.status==="approved").slice().reverse().forEach(m=>{
+  const p=document.createElement("p");
+  p.textContent=[m.date,m.player_a,m.score_a+"-"+m.score_b,m.player_b,m.venue].filter(Boolean).join(" · ");
+  root.append(p);
+ });
+}).catch(()=>{document.getElementById("approved-matches").textContent="試合記録を読み込めませんでした。"});
+</script>
 </body></html>
