@@ -1,7 +1,6 @@
 name: 試合成績報告
 description: 会員である試合主催者が公式規則に則った試合の成績を報告する
 title: "[成績報告] YYYY-MM-DD 対戦者名"
-labels: ["match-report", "pending"]
 body:
   - type: markdown
     attributes:
@@ -85,7 +84,6 @@ body:
     attributes:
       label: 得点記録・確認事項
       description: 公開可能な記録内容を記載してください。個人情報を含む資料は添付しないでください。
-      render: text
     validations:
       required: true
   - type: checkboxes
