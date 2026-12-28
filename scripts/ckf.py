@@ -211,12 +211,19 @@ def process(number):
             if not name or len(name)>80 or any(normalize_name(c["name"])==norm for c in comps.values()):
                 raise ValueError("氏名が空欄・長すぎるか、同名の競技者が登録済みです")
             cid=f"CKF-P-{meta['next_competitor']:06d}"; meta["next_competitor"]+=1
-            comps[cid]={"competitor_id":cid,"name":name,"registered_at":now,"rank":0,"rank_name":"零段","points":0,"zero_streak":0,"next_promotion_at":20,"promotion_mode":False,"rank_history":[]}
+            comps[cid]={"competitor_id":cid,"name":name,"registered_at":now,"organizer_id":actor,"organizer_login":login,"rank":0,"rank_name":"零段","points":0,"zero_streak":0,"next_promotion_at":20,"promotion_mode":False,"rank_history":[]}
             event={"type":"competitor_registered","competitor_id":cid}
             message=f"競技者番号：**{cid}**\n氏名：**{name}**"
         elif "競技者番号" in f and "新しい氏名" in f:
             cid=need(f,"競技者番号")
             if cid not in comps: raise ValueError("競技者番号が登録されていません")
+            original_organizer=comps[cid].get("organizer_id")
+            if not original_organizer:
+                registration=next((e for e in load("events.json",[])
+                                   if e.get("type")=="competitor_registered" and e.get("competitor_id")==cid),None)
+                original_organizer=str(registration.get("actor_id","")) if registration else ""
+            if not original_organizer or original_organizer!=actor:
+                raise ValueError("競技者情報を訂正できるのは、登録時の主催者本人だけです")
             name=need(f,"新しい氏名").strip()
             if not name or len(name)>80: raise ValueError("氏名は1〜80文字です")
             if any(k!=cid and normalize_name(c["name"])==normalize_name(name) for k,c in comps.items()): raise ValueError("同じ氏名の競技者が既に登録されています")
