@@ -217,10 +217,14 @@ def process(number):
             event={"type":"match_"+("cancelled" if action=="取消" else "corrected"),"match_id":mid}
             message=f"試合 **{mid}** を{action}しました。全試合の段位・ポイントを再計算しました。"
         else: raise ValueError("CKFの受付フォームではありません")
+        old_ranks={cid:c.get("rank",0) for cid,c in comps.items()}
         matches,certs=replay(comps,matches,certs,meta)
-        ev=load("events.jsonl",[])
+        ev=load("events.json",[])
+        for cid,c in comps.items():
+            if old_ranks.get(cid,0)!=c["rank"]:
+                ev.append({"type":"rank_changed","competitor_id":cid,"from":old_ranks.get(cid,0),"to":c["rank"],"issue":number,"at":now})
         ev.append({"at":now,"issue":number,"actor_id":actor,"actor_login":login,**event})
-        save("events.jsonl",ev); save("competitors.json",comps); save("matches.json",matches)
+        save("events.json",ev); save("competitors.json",comps); save("matches.json",matches)
         save("certificates.json",certs); save("meta.json",meta)
         processed[key]={"status":"accepted","message":message,"notified":False,"at":now}
         save("processed.json",processed); validate(); git_commit(number)
