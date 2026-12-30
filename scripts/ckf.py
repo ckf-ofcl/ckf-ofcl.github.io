@@ -298,7 +298,7 @@ def reconcile():
     if failures: raise RuntimeError("再照合で処理できないIssueがあります: "+", ".join(f"#{n}" for n,_ in failures))
 
 def page(title,body):
-    return f'''<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} | 算取かるた連盟</title><style>:root{{--n:#14243a;--g:#b69a61;--p:#f6f5f1;--l:#e2e0d8}}*{{box-sizing:border-box}}body{{margin:0;background:var(--p);color:#202a36;font:16px/1.8 sans-serif}}header,footer{{background:var(--n);color:white;padding:18px max(20px,calc((100% - 1000px)/2))}}a{{color:var(--n)}}main{{max-width:1000px;margin:auto;padding:45px 22px 75px}}h1,h2{{color:var(--n)}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}}.card{{background:white;border:1px solid var(--l);padding:18px}}table{{border-collapse:collapse;width:100%;background:white}}td,th{{padding:10px;border-bottom:1px solid var(--l);text-align:left}}.muted{{color:#687587}}.button{{display:inline-block;background:var(--n);color:white;padding:9px 14px;text-decoration:none;margin:4px}}</style><header><a style="color:white" href="/">算取かるた</a>　<a style="color:white" href="/rule.html">競技規則</a></header><main>{body}</main><footer>算取かるた連盟 · Calculation-Karuta Federation</footer></html>'''
+    return f'''<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} | 算取かるた連盟</title><style>:root{{--n:#14243a;--g:#b69a61;--p:#f6f5f1;--l:#e2e0d8}}*{{box-sizing:border-box}}body{{margin:0;background:var(--p);color:#202a36;font:16px/1.8 sans-serif}}header,footer{{background:var(--n);color:white;padding:18px max(20px,calc((100% - 1000px)/2))}}a{{color:var(--n)}}main{{max-width:1000px;margin:auto;padding:45px 22px 75px}}h1,h2{{color:var(--n)}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}}.card{{background:white;border:1px solid var(--l);padding:18px}}table{{border-collapse:collapse;width:100%;background:white}}td,th{{padding:10px;border-bottom:1px solid var(--l);text-align:left}}.muted{{color:#687587}}.button{{display:inline-block;background:var(--n);color:white;padding:9px 14px;text-decoration:none;margin:4px}}</style><header><a style="color:white" href="/">算取かるた</a>　<a style="color:white" href="/rule/">競技規則</a></header><main>{body}</main><footer>算取かるた連盟 · Calculation-Karuta Federation</footer></html>'''
 
 def build():
     import shutil
@@ -307,7 +307,8 @@ def build():
     out=ROOT/"_site"
     if out.exists(): shutil.rmtree(out)
     out.mkdir()
-    for n in ("index.html","rule.html"): shutil.copy2(ROOT/n,out/n)
+    shutil.copy2(ROOT/"index.html",out/"index.html")
+    shutil.copytree(ROOT/"rule",out/"rule")
     comps=load("competitors.json",{}); matches=load("matches.json",{}); certs=load("certificates.json",{})
     index=(out/"index.html").read_text(encoding="utf-8")
     nav='<section><h2>連盟システム</h2><div class="grid"><p><a href="/competitors/">競技者一覧</a></p><p><a href="/matches/">試合記録</a></p><p><a href="/ranks/">段位一覧</a></p><p><a href="/certificates/">証明書照会</a></p><p><a href="/organizers/">主催者向け</a></p></div></section>'
